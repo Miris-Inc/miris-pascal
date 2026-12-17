@@ -39,7 +39,7 @@ export const mirisHostPanel: EditorHostPanel = {
   defaultInstalled: false,
 };
 
-/** Ticks streaming and composites splats into Pascal's scene pass, once per viewer. */
+/** Ticks streaming and composites streams into Pascal's scene pass, once per viewer. */
 export const mirisPresentation: ViewerPresentationContribution = {
   id: `${PLUGIN_ID}:presentation`,
   pluginId: PLUGIN_ID,

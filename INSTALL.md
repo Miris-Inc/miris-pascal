@@ -119,14 +119,12 @@ stream its assets. Pascal needs no Miris account, API key or OAuth client.
 
 - **three.js version.** Pascal runs three.js 0.187, but `@miris-inc/three` declares
   `>=0.182.0 <0.186.0`, so installing warns about the peer range. The plugin was tested on 0.187.
-- **Mixed asset formats.** A project cannot mix GES and Gaussian-splat assets yet: the second
-  format draws with the wrong pipeline, and the SDK logs an error.
-- **After transparents.** three.js has no hook between opaques and transparents, so splats land
+- **After transparents.** three.js has no hook between opaques and transparents, so streams land
   after Pascal's transparents rather than before them.
-- **No TRAA jitter, no velocity.** Splats are drawn unjittered and write no velocity, so Pascal's
+- **No TRAA jitter, no velocity.** Streams are drawn unjittered and write no velocity, so Pascal's
   temporal AA treats them as static.
 - **Transparent captures.** A capture with a transparent background and no ambient occlusion
-  renders Pascal's scene pass multisampled. No splats draw there; the SDK logs why once. Normal
+  renders Pascal's scene pass multisampled. No streams draw there; the SDK logs why once. Normal
   editing always has anti-aliasing on, so it is not affected.
 - **Post-processing off.** If Pascal renders without its post-processing, because the editor
   disables it or its pipeline fails to build, streams do not draw.
@@ -134,11 +132,11 @@ stream its assets. Pascal needs no Miris account, API key or OAuth client.
   Waiting rather than reporting that it failed.
 - **Signing in.** The editor takes a pasted viewer key. Signing in to Miris and minting a viewer
   key scoped to the project's assets are not built.
-- **Selection box and fit.** Bounds are the asset's streaming bounds, which can be looser than the
-  visible splats. A large asset may be refused a table it would visibly fit on, and a stream is
+- **Selection box and fit.** Bounds are the asset's streaming bounds, which can be looser than what
+  is visible. A large asset may be refused a table it would visibly fit on, and a stream is
   fitted as a 0.5 m box until its bounds load.
-- **Resting point.** A stream rests by its origin, not the bottom of its splats, so an asset whose
-  origin is not at its base floats above, or sinks into, what it rests on.
+- **Resting point.** A stream rests by its origin, not the bottom of what it draws, so an asset
+  whose origin is not at its base floats above, or sinks into, what it rests on.
 - **Plan footprints.** A stream's size arrives from bounds only the 3D view loads, so the plan
   draws a 0.5 m square until the stream is next edited with the 3D view open.
 - **Esc closes the panel.** Cancelling a placement with Esc also closes the Miris panel.

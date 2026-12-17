@@ -14,7 +14,7 @@ type HostRenderer = Parameters<MirisBackend["compositeInto"]>[0];
 
 /**
  * Mounted once per Pascal viewer: ticks Miris streaming each frame, names Pascal's camera as the
- * streaming view, and composites splats into Pascal's scene pass so its post-processing treats
+ * streaming view, and composites streams into Pascal's scene pass so its post-processing treats
  * them like any other geometry.
  */
 export default function MirisCompositor() {

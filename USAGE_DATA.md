@@ -25,7 +25,7 @@ Where reporting is on, the runtime sends, under a random ID made for each browse
 | Configuration | the runtime package and version; for the view, its size and pixel ratio; for each stream, its asset ID, bounds and viewer key |
 | Lifecycle | the runtime loading, and the page being hidden or shown again |
 | Timing | how long the runtime took to start |
-| Snapshot | averages over a period: frame time and rate, active streams, visible splats, cache and memory use |
+| Snapshot | averages over a period: frame time and rate, active streams, how much of each stream is drawn, cache and memory use |
 | Error | the kind of streaming error and its message |
 
 Reports go to the Miris content network, the same one that serves stream data. They do not record
