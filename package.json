@@ -1,0 +1,108 @@
+{
+  "name": "@miris-inc/pascal",
+  "version": "0.1.0",
+  "description": "Miris plugin for the Pascal editor. Streams Miris assets into a Pascal scene as nodes, depth-tested against it and composited into Pascal's own post-processing.",
+  "license": "Apache-2.0",
+  "homepage": "https://miris.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Miris-Inc/miris-pascal.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Miris-Inc/miris-pascal/issues"
+  },
+  "author": "Miris, Inc.",
+  "keywords": [
+    "miris",
+    "pascal",
+    "pascal-plugin",
+    "three",
+    "streaming"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "files": [
+    "src",
+    "!src/**/*.test.ts",
+    "CHANGELOG.md",
+    "README.md",
+    "INSTALL.md",
+    "USAGE_DATA.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "type-check": "scripts/check-types.sh",
+    "test": "vitest run --config vitest.config.ts",
+    "lint": "eslint src",
+    "package": "python3 scripts/package.py"
+  },
+  "peerDependencies": {
+    "@miris-inc/core": "0.0.8-3816692",
+    "@miris-inc/three": "0.0.8-3816692",
+    "@pascal-app/core": ">=1.1.6 <2",
+    "@pascal-app/editor": ">=1.1.6 <2",
+    "@pascal-app/viewer": ">=1.1.6 <2",
+    "@react-three/fiber": "^9",
+    "react": "^18 || ^19",
+    "three": "^0.187",
+    "zod": "^4",
+    "zustand": "^5"
+  },
+  "peerDependenciesMeta": {
+    "@pascal-app/core": {
+      "optional": true
+    },
+    "@pascal-app/editor": {
+      "optional": true
+    },
+    "@pascal-app/viewer": {
+      "optional": true
+    },
+    "@react-three/fiber": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    },
+    "zustand": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@miris-inc/core": "0.0.8-3816692",
+    "@miris-inc/three": "0.0.8-3816692",
+    "@pascal-app/core": "1.1.6",
+    "@pascal-app/editor": "1.1.6",
+    "@pascal-app/viewer": "1.1.6",
+    "@react-three/drei": "^10",
+    "@react-three/fiber": "^9",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "0.187.0",
+    "eslint": "^9",
+    "eslint-plugin-react-hooks": "^7",
+    "next": "^15",
+    "react": "^19",
+    "react-dom": "^19",
+    "three": "0.187.0",
+    "typescript": "^5.9",
+    "typescript-eslint": "^8",
+    "vitest": "^4",
+    "zod": "^4",
+    "zustand": "^5"
+  }
+}
