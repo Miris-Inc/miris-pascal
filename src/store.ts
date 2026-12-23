@@ -4,17 +4,23 @@ import { persist } from "zustand/middleware";
 
 /**
  * The plugin's UI state, kept out of the scene graph as Pascal's plugin contract asks: the asset
- * the next placed stream opens, and each stream's ready state. Only the viewer key is saved, per
- * browser.
+ * the next placed stream opens, and each stream's ready state. The viewer key, the usage data
+ * answer and the install ID are saved, per browser.
  */
 type MirisStore = {
   assetId: string;
   assetName: string;
   viewerKey: string;
   readyStates: Record<string, ReadyState>;
+  /** Null until the person answers the usage data prompt. */
+  shareUsage: boolean | null;
+  /** Random, so usage reports from one browser count together. Empty until the first report. */
+  installId: string;
   setAsset: (assetId: string, assetName?: string) => void;
   setViewerKey: (viewerKey: string) => void;
   setReadyState: (nodeId: string, readyState: ReadyState | null) => void;
+  setShareUsage: (shareUsage: boolean) => void;
+  setInstallId: (installId: string) => void;
 };
 
 export const useMirisStore = create<MirisStore>()(
@@ -24,6 +30,8 @@ export const useMirisStore = create<MirisStore>()(
       assetName: "",
       viewerKey: "",
       readyStates: {},
+      shareUsage: null,
+      installId: "",
       setAsset: (assetId, assetName = "") =>
         set({ assetId: assetId.trim(), assetName }),
       setViewerKey: (viewerKey) => set({ viewerKey: viewerKey.trim() }),
@@ -34,10 +42,16 @@ export const useMirisStore = create<MirisStore>()(
           else next[nodeId] = readyState;
           return { readyStates: next };
         }),
+      setShareUsage: (shareUsage) => set({ shareUsage }),
+      setInstallId: (installId) => set({ installId }),
     }),
     {
       name: "miris-pascal",
-      partialize: ({ viewerKey }) => ({ viewerKey }),
+      partialize: ({ viewerKey, shareUsage, installId }) => ({
+        viewerKey,
+        shareUsage,
+        installId,
+      }),
     },
   ),
 );

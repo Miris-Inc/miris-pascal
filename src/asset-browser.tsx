@@ -2,12 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import { fetchAssetPage, type MirisAsset } from "./assets";
+import { trackClick, trackError, trackSignIn } from "./telemetry";
 
 /**
  * How long the viewer key and search must hold still before listing: a paste lands at once,
  * typing does not.
  */
 const LIST_DELAY_MS = 600;
+
+const TELEMETRY_VIEW = "panel";
 
 type Listing = {
   state: "idle" | "loading" | "ready" | "failed";
@@ -53,17 +56,19 @@ export function AssetBrowser({
     setListing({ ...EMPTY, state: "loading" });
     const timer = setTimeout(() => {
       fetchAssetPage(viewerKey, { search: query, signal: controller.signal })
-        .then(({ assets, nextCursor }) =>
+        .then(({ assets, nextCursor }) => {
+          trackSignIn(viewerKey);
           setListing({
             state: "ready",
             assets,
             nextCursor,
             loadingMore: false,
-          }),
-        )
+          });
+        })
         .catch((error: unknown) => {
           if (controller.signal.aborted) return;
           console.warn("[miris] could not list the viewer key's assets", error);
+          void trackError("assets-failed", viewerKey);
           setListing({ ...EMPTY, state: "failed" });
         });
     }, LIST_DELAY_MS);
@@ -76,6 +81,7 @@ export function AssetBrowser({
   const loadMore = () => {
     const controller = requests.current;
     if (!controller || !listing.nextCursor || listing.loadingMore) return;
+    void trackClick("load-more", TELEMETRY_VIEW);
     setListing((current) => ({ ...current, loadingMore: true }));
     fetchAssetPage(viewerKey, {
       cursor: listing.nextCursor,
@@ -93,6 +99,7 @@ export function AssetBrowser({
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;
         console.warn("[miris] could not list more assets", error);
+        void trackError("assets-more-failed", viewerKey);
         setListing((current) => ({ ...current, loadingMore: false }));
       });
   };
@@ -121,7 +128,10 @@ export function AssetBrowser({
         <button
           className="text-sidebar-foreground/50 hover:text-sidebar-foreground text-xs disabled:opacity-40"
           disabled={listing.state === "loading"}
-          onClick={() => setReloads((count) => count + 1)}
+          onClick={() => {
+            void trackClick("refresh", TELEMETRY_VIEW);
+            setReloads((count) => count + 1);
+          }}
           type="button"
         >
           Refresh

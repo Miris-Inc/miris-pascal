@@ -25,6 +25,9 @@ const parametrics: ParametricDescriptor<MirisStreamNode> = {
         const stream = mountedStreams.get(node.id);
         if (!stream) return;
         void import("./camera").then(({ frameStream }) => frameStream(stream));
+        void import("./telemetry").then(({ trackClick }) =>
+          trackClick("frame-stream", "inspector", node.viewerKey),
+        );
       },
     },
   ],

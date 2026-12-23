@@ -1,6 +1,6 @@
 {
   "name": "@miris-inc/pascal",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Miris plugin for the Pascal editor. Streams Miris assets into a Pascal scene as nodes, depth-tested against it and composited into Pascal's own post-processing.",
   "license": "Apache-2.0",
   "homepage": "https://miris.com",

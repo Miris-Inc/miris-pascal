@@ -10,7 +10,8 @@ Stream Miris 3D assets into scenes in the [Pascal editor](https://github.com/pas
 
 ## Add Miris to Pascal
 
-Pascal maintainers can follow the [install guide](./INSTALL.md) to add the plugin to the editor.
+Pascal compiles its plugins into the editor, and its hosted editor and container image do not
+include this one. Follow the [install guide](./INSTALL.md) to add it to a Pascal build you run.
 
 Tested with Pascal 1.1.6.
 
@@ -40,9 +41,10 @@ You are welcome to fork, clone, and experiment with the source. We don't accept 
 
 ## Usage data
 
-The plugin sends no usage data of its own. The Miris streaming runtime can report streaming
-performance, only where Miris has turned that on for a viewer key's workspace. See
-[USAGE_DATA.md](./USAGE_DATA.md) for what is sent.
+The plugin can report anonymous usage data to Miris. It is opt-in: the Miris panel asks once, and
+nothing is sent until you choose **Share**. Separately, the Miris streaming runtime can report
+streaming performance, only where Miris has turned that on for a viewer key's workspace. See
+[USAGE_DATA.md](./USAGE_DATA.md) for what is sent and how to turn it off.
 
 ## License
 

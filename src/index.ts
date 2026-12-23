@@ -35,6 +35,12 @@ export const mirisHostPanel: EditorHostPanel = {
       detail:
         "Streams the assets you place from Miris, opened with the viewer key you give it. Viewer keys are saved with the project.",
     },
+    {
+      kind: "sharing",
+      label: "Usage data",
+      detail:
+        "Sends anonymous usage data to Miris only if you choose Share in the Miris panel. You can turn it off there at any time.",
+    },
   ],
   defaultInstalled: false,
 };

@@ -2,16 +2,20 @@
 
 Stream Miris 3D assets into scenes in the Pascal editor.
 
-**Requires** Pascal 1.1.6 (the version it is tested with) and a Miris viewer key. Pascal adds the
-plugin once, in its own build; after that, anyone editing a project can turn it on. There is no
-server route, secret or token store.
+**Requires** Pascal 1.1.6 (the version it is tested with) and a Miris viewer key. Pascal compiles
+its plugins into the editor, so the plugin is added once to a Pascal build; after that, anyone
+editing a project in that build can turn it on. There is no server route, secret or token store.
+
+Pascal's hosted editor at editor.pascal.app and its container image do not include the plugin.
+Add it to a build you run from [Pascal's source](https://github.com/pascalorg/editor).
 
 ## Install
 
-These steps are for Pascal maintainers. Miris supplies a reviewed plugin release.
+These steps are for whoever maintains a Pascal build: a self-hosted deployment, a fork, or an app
+that embeds Pascal's packages. They start from a checkout of Pascal's source.
 
 1. **Pin the release.** Add the plugin to `apps/editor/package.json`, pinned to the exact commit
-   Miris supplies:
+   of a [release](https://github.com/Miris-Inc/miris-pascal/releases), the one its tag points at:
 
    ```json
    {
@@ -21,7 +25,8 @@ These steps are for Pascal maintainers. Miris supplies a reviewed plugin release
    }
    ```
 
-   Then add its two Miris peers from npm, each pinned to the exact version Miris supplies:
+   Then add its two Miris peers from npm, each pinned to the exact version that release's
+   `package.json` lists under `peerDependencies`:
 
    ```bash
    bun add --exact @miris-inc/three@<version> @miris-inc/core@<version>
@@ -71,6 +76,8 @@ These steps are for Pascal maintainers. Miris supplies a reviewed plugin release
    - The inspector shows the stream's status, and a wrong key or asset ID stays at Waiting.
    - Uninstalling and reinstalling Miris does not remove placed streams.
    - The panel header shows the plugin version.
+   - The panel asks once whether to share usage data, and afterwards shows the
+     **Share anonymous usage data** checkbox with your answer.
 
    Run Pascal's normal type-check, tests and production build before merging.
 
@@ -80,7 +87,7 @@ A new release does not update Pascal automatically:
 
 1. Update the pinned commit, the two pinned peer versions and `bun.lock`.
 2. Run CI and the checks in step 4.
-3. Merge and deploy Pascal.
+3. Merge and deploy your Pascal build.
 4. People receive the new plugin on refresh or their next app load.
 
 Keeping the same plugin ID preserves each project's installed state and its placed streams.
@@ -109,13 +116,14 @@ stream its assets. Pascal needs no Miris account, API key or OAuth client.
 
 ## Things to know
 
-- **Usage data.** The plugin reports nothing itself, but the Miris streaming runtime can report
-  streaming performance to Miris for each viewer key whose workspace Miris has turned that on for.
-  The reports cover the people using the editor, not the person who installed the plugin, so
-  mention them in Pascal's privacy notice if they are on. They go to the stream data hosts the
-  `connect-src` rule in step 3 already allows. [USAGE_DATA.md](USAGE_DATA.md) lists what is
-  sent; email [support@miris.com](mailto:support@miris.com) to ask whether reporting is on for
-  your keys, or to have it turned off.
+- **Usage data.** The Miris panel asks each person once whether to share anonymous usage data,
+  and the plugin sends none until they choose **Share**. Separately, the Miris streaming runtime
+  can report streaming performance to Miris for each viewer key whose workspace Miris has turned
+  that on for. Both cover the people using the editor, not the person who installed the plugin,
+  so mention them in your deployment's privacy notice. They go to the stream data hosts the
+  `connect-src` rule in step 3 already allows. [USAGE_DATA.md](USAGE_DATA.md) lists what is sent;
+  email [support@miris.com](mailto:support@miris.com) to ask whether the runtime's reporting is on
+  for your keys. The person's answer in the panel does not change it.
 
 - **three.js version.** Pascal runs three.js 0.187, but `@miris-inc/three` declares
   `>=0.182.0 <0.186.0`, so installing warns about the peer range. The plugin was tested on 0.187.
@@ -123,9 +131,9 @@ stream its assets. Pascal needs no Miris account, API key or OAuth client.
   after Pascal's transparents rather than before them.
 - **No TRAA jitter, no velocity.** Streams are drawn unjittered and write no velocity, so Pascal's
   temporal AA treats them as static.
-- **Transparent captures.** A capture with a transparent background and no ambient occlusion
-  renders Pascal's scene pass multisampled. No streams draw there; the SDK logs why once. Normal
-  editing always has anti-aliasing on, so it is not affected.
+- **Snapshots and thumbnails.** Streams draw in the live 3D view only. Pascal's snapshots and
+  project thumbnails render through their own camera and show no streams, whatever the
+  background or ambient occlusion setting.
 - **Post-processing off.** If Pascal renders without its post-processing, because the editor
   disables it or its pipeline fails to build, streams do not draw.
 - **No failure shown.** A stream that cannot load, from a wrong key or a wrong asset ID, stays at

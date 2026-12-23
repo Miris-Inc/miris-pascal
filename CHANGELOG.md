@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-23
+
+### Added
+
+- Opt-in anonymous usage data. The **Miris** panel asks once, sends nothing until you choose **Share**, and has a checkbox to turn it off. USAGE_DATA.md lists what is sent.
+
 ## [0.1.1] - 2026-12-17
 
 ### Fixed
